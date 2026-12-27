@@ -30,6 +30,15 @@ class TestAudit(unittest.TestCase):
         self.page("index.html", '<p>We may earn a commission.</p><a rel="sponsored noopener" href="https://example.com/?aff_id=test">Try</a>')
         self.assertEqual(self.codes(), [])
         self.assertEqual(audit(self.root)["external_links_not_fetched"], 1)
+    def test_spanish_sponsored_disclosed(self):
+        self.page("index.html", '<p>Podemos recibir una comisión por compras elegibles.</p><a rel="sponsored" href="https://example.com/?aff_id=test">Ver</a>')
+        self.assertEqual(self.codes(), [])
+    def test_spanish_link_disclosure(self):
+        self.page("index.html", '<p>Algunos enlaces de esta guía son de afiliado.</p><a rel="sponsored" href="https://example.com/?aff_id=test">Ver</a>')
+        self.assertEqual(self.codes(), [])
+    def test_spanish_hidden_or_missing_disclosure(self):
+        self.page("index.html", '<p>Compara los productos.</p><script>Podemos recibir una comisión.</script><a rel="sponsored" href="https://example.com/?aff_id=test">Ver</a>')
+        self.assertEqual(self.codes(), ["DISCLOSURE_REVIEW"])
     def test_missing_sponsored_and_disclosure(self):
         self.page("index.html", '<a href="https://example.com/#aff=demo">Try</a><script>Affiliate disclosure</script>')
         self.assertEqual(self.codes(), ["MISSING_SPONSORED", "DISCLOSURE_REVIEW"])
