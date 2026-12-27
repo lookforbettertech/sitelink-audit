@@ -21,12 +21,12 @@ python -m unittest discover -s tests -v
 - Missing internal files, directory index pages, and missing HTML fragment anchors.
 - Empty, malformed HTTP link destinations.
 - Potential affiliate links identified by common tracking parameter names, configured affiliate hosts, or existing sponsored tags.
-- Missing `rel=sponsored` on possible affiliate links and lack of common disclosure wording. Reports omit URLs and query strings to avoid leaking tracking IDs into build logs.
+- Missing `rel=sponsored` on possible affiliate links and lack of common English or Spanish disclosure wording. Reports omit URLs and query strings to avoid leaking tracking IDs into build logs.
 - JSON output for continuous integration, with optional failure exit code 1; exit 2 when no HTML pages are scanned.
 
 ## Limits and safety
 
-This is a static HTML linter, not a legal compliance certification or a network availability tester. External destinations and redirects are never fetched or verified. Server routing, JavaScript-generated links, personalization, non-UTF-8 documents, and base URL resolution are not fully supported. Detection is heuristic: review false positives/negatives and disclosure placement manually. A present disclosure phrase is not proof of legal compliance. Only audit a directory you are authorized to inspect. The tool avoids following symlinked HTML or reading outside the selected root.
+This is a static HTML linter, not a legal compliance certification or a network availability tester. External destinations and redirects are never fetched or verified. Server routing, JavaScript-generated links, personalization, non-UTF-8 documents, and base URL resolution are not fully supported. English and Spanish disclosure detection is heuristic, not comprehensive for all languages: review false positives/negatives and disclosure placement manually. A present disclosure phrase is not proof of legal compliance. Only audit a directory you are authorized to inspect. The tool avoids following symlinked HTML or reading outside the selected root.
 
 ## Contributing
 

@@ -12,6 +12,7 @@ from urllib.parse import parse_qsl, unquote, urlsplit
 VERSION = "0.1.0"
 MARKERS = {"aff", "aff_id", "affiliate", "affiliate_id", "affiliateid", "bta", "referral", "referral_id"}
 DISCLOSURE_RE = re.compile(r"\b(?:affiliate (?:links?|disclosure|commission)|(?:earn|receive) (?:an? |a small )?commission|commission (?:on|from) (?:qualifying )?(?:purchases|sales))\b", re.I)
+SPANISH_DISCLOSURE_RE = re.compile(r"\b(?:enlaces? (?:de afiliad[oa]s?|afiliad[oa]s?|[^.!?]{0,40}\bson de afiliad[oa]s?)|(?:recibir|ganar|obtener) (?:una |pequeña )?comisi[oó]n)\b", re.I)
 SKIP = {"script", "style", "template", "noscript", "head"}
 
 @dataclasses.dataclass
@@ -140,7 +141,8 @@ def audit(root: Path, affiliate_hosts: set[str] | None = None) -> dict:
                 continue
             if u.fragment and target in pages and unquote(u.fragment) not in pages[target].anchors:
                 add(p, link.line, "MISSING_ANCHOR", "Fragment does not match an id or named anchor in the destination.")
-        if affiliate_lines and not DISCLOSURE_RE.search(" ".join(doc.text)):
+        visible_text = " ".join(doc.text)
+        if affiliate_lines and not (DISCLOSURE_RE.search(visible_text) or SPANISH_DISCLOSURE_RE.search(visible_text)):
             add(p, affiliate_lines[0], "DISCLOSURE_REVIEW", "Possible affiliate links but no common disclosure wording found; review manually.")
     return {"version": VERSION, "pages_scanned": len(pages), "links_scanned": link_count,
             "external_links_not_fetched": external_count, "possible_affiliate_links": affiliate_count,
